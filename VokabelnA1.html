@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vokabel-Trainer A1 – Beste Freunde PLUS</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-soft: #eef2ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --der: #2563eb;
+      --der-soft: #eff6ff;
+      --die: #e11d48;
+      --die-soft: #fff1f2;
+      --das: #059669;
+      --das-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --err: #dc2626;
+      --err-soft: #fef2f2;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.22s ease-out; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: left;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo), var(--teal));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; color: #0f172a; }
+    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .btn-pill {
+      padding: 0.5rem 0.85rem;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+    }
+    .btn-pill:hover { background: #e2e8f0; }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+    }
+    @media (min-width: 640px) {
+      .card { padding: 1.75rem; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 1.15rem; }
+
+    /* Startseite */
+    .hero h1 { font-size: 1.55rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.3rem; }
+    @media (min-width: 640px) { .hero h1 { font-size: 1.85rem; } }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip {
+      padding: 0.5rem 0.85rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 40px;
+    }
+    .chip:hover { background: #eef2ff; border-color: #c7d2fe; }
+    .chip.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+    }
+    .chip.teal.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .opt-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+    @media (min-width: 560px) { .opt-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 560px) { .opt-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .seg-btn {
+      padding: 0.75rem 0.9rem;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-height: 58px;
+      justify-content: center;
+    }
+    .seg-btn:hover { border-color: #cbd5e1; background: #fff; }
+    .seg-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: #1e1b4b;
+    }
+    .seg-btn .seg-title { font-weight: 800; font-size: 0.92rem; }
+    .seg-btn .seg-desc { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .seg-btn.active .seg-desc { color: var(--indigo-dark); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .live-count { font-size: 0.95rem; font-weight: 700; color: var(--text-muted); }
+    .live-count strong { color: var(--indigo); font-size: 1.15rem; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 14px;
+      min-height: 52px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal), #0f766e);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 13px;
+      min-height: 48px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 13px;
+      min-height: 48px;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* Quiz Topbar */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .progress-wrap { flex: 1; min-width: 140px; max-width: 380px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--teal));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    .stats-badges { display: flex; gap: 0.4rem; align-items: center; }
+    .stat-badge {
+      padding: 0.35rem 0.7rem;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* Prompt */
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+    .badge.indigo { background: var(--indigo-soft); color: var(--indigo-dark); }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+
+    .prompt-word-wrap {
+      text-align: center;
+      padding: 1.25rem 0.5rem;
+    }
+    .prompt-dir {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .prompt-word {
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .prompt-hint {
+      margin-top: 0.5rem;
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+    .prompt-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Multiple Choice Buttons */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    @media (min-width: 600px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+
+    .mc-btn {
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: left;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .mc-btn:hover:not(:disabled) { border-color: #a5b4fc; background: #fafbff; }
+    .mc-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mc-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: #14532d;
+    }
+    .mc-btn.correct .mc-key { background: var(--ok); color: #fff; }
+    .mc-btn.wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: #7f1d1d;
+    }
+    .mc-btn.wrong .mc-key { background: var(--err); color: #fff; }
+
+    /* Expertenmodus Eingabe & Tastatur */
+    .expert-input-box {
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 0.9rem 1.1rem;
+      min-height: 60px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+      text-align: center;
+    }
+    .expert-input-box.active { border-color: var(--indigo); background: #fff; }
+    .expert-input-box.correct { border-color: var(--ok); background: var(--ok-soft); color: #14532d; }
+    .expert-input-box.partial { border-color: var(--warn); background: var(--warn-soft); color: #78350f; }
+    .expert-input-box.wrong { border-color: var(--err); background: var(--err-soft); color: #7f1d1d; }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.3em;
+      background: var(--indigo);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .art-quick {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .art-chip {
+      padding: 0.5rem 1.15rem;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      min-height: 44px;
+    }
+    .art-chip.der { background: var(--der-soft); color: var(--der); border-color: #bfdbfe; }
+    .art-chip.die { background: var(--die-soft); color: var(--die); border-color: #fecdd3; }
+    .art-chip.das { background: var(--das-soft); color: var(--das); border-color: #a7f3d0; }
+
+    .tip-box {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 0.6rem;
+    }
+
+    /* Bildschirm-Button-Tastatur */
+    .kb {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+      user-select: none;
+    }
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .kb-key {
+      flex: 1;
+      max-width: 58px;
+      min-width: 0;
+      height: 48px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 0 #cbd5e1;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2px;
+    }
+    .kb-key:hover:not(:disabled) { background: #f1f5f9; }
+    .kb-key:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+    .kb-key.special {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 0 #94a3b8;
+      font-size: 0.85rem;
+      max-width: 90px;
+      flex: 1.4;
+    }
+    .kb-key.shift-on {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 2px 0 var(--indigo-dark);
+    }
+    .kb-key.space {
+      flex: 4;
+      max-width: 300px;
+      font-size: 0.85rem;
+    }
+    .kb-key.submit {
+      flex: 2.2;
+      max-width: 150px;
+      background: var(--teal);
+      color: #fff;
+      border-color: #0f766e;
+      box-shadow: 0 2px 0 #0f766e;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 480px) {
+      .kb-key { height: 42px; font-size: 0.92rem; border-radius: 8px; }
+      .kb-row { gap: 0.22rem; }
+    }
+
+    /* Feedback */
+    .feedback {
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      border: 1.5px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .feedback.ok { background: var(--ok-soft); border-color: #86efac; }
+    .feedback.partial { background: var(--warn-soft); border-color: #fcd34d; }
+    .feedback.wrong { background: var(--err-soft); border-color: #fca5a5; }
+    .fb-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .fb-title { font-weight: 900; font-size: 1.1rem; }
+    .fb-detail { font-size: 0.92rem; font-weight: 600; color: #334155; }
+    .fb-wordinfo {
+      background: rgba(255,255,255,0.85);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .art-der { color: var(--der); font-weight: 800; }
+    .art-die { color: var(--die); font-weight: 800; }
+    .art-das { color: var(--das); font-weight: 800; }
+    .art-pill {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .art-pill.der { background: var(--der-soft); color: var(--der); }
+    .art-pill.die { background: var(--die-soft); color: var(--die); }
+    .art-pill.das { background: var(--das-soft); color: var(--das); }
+
+    /* Auswertung */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0.5rem auto 0;
+    }
+    .sum-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 0.5rem;
+      text-align: center;
+    }
+    .sum-val { font-size: 1.7rem; font-weight: 900; color: #0f172a; }
+    .sum-lbl { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .err-list { display: flex; flex-direction: column; }
+    .err-row {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .err-row:last-child { border-bottom: none; }
+
+    /* Modal Wortliste */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+    .modal-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .modal-filters {
+      padding: 0.85rem 1.25rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .modal-filters input, .modal-filters select {
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .modal-filters input { flex: 1; min-width: 180px; }
+    .modal-body { overflow-y: auto; flex: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f5f9; font-weight: 600; vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+    @media (max-width: 639px) { .kbd-hint { display: none; } }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <button id="btn-home" type="button" class="brand">
+        <div class="brand-badge">A1</div>
+        <div>
+          <div class="brand-title">Vokabel-Trainer A1</div>
+          <div class="brand-sub">Beste Freunde PLUS · Wortliste S. 67–73</div>
+        </div>
+      </button>
+      <div class="header-actions">
+        <button id="btn-open-wl" type="button" class="btn-pill">
+          <span>📖</span>
+          <span>Wortliste</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: START & KONFIGURATION -->
+    <section id="view-start" class="stack fade-up">
+      <div class="card hero">
+        <h1>Vokabeln sicher üben – Schritt für Schritt</h1>
+        <p>Wähle deine Lektionen, die Sprachrichtung und den Schwierigkeitsgrad. Alle Wörter stammen direkt aus dem Deutschbuch <strong>Beste Freunde PLUS A1.1</strong>.</p>
+      </div>
+
+      <div class="card stack">
+        <!-- Lektionsauswahl -->
+        <div>
+          <div class="section-label">
+            <span>Lektionen wählen (Mehrfachauswahl möglich)</span>
+            <button id="btn-lec-all" type="button" style="color: var(--indigo); font-weight: 800; font-size: 0.78rem;">Alle auswählen</button>
+          </div>
+          <div id="lesson-chips" class="chips"></div>
+        </div>
+
+        <!-- Kursiv-Option -->
+        <div style="padding-top: 0.25rem;">
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-italic" checked />
+            <span>Kursive Zusatz- &amp; Grammatikwörter einbeziehen</span>
+          </label>
+        </div>
+
+        <!-- Sprachrichtung -->
+        <div>
+          <div class="section-label">Sprachrichtung</div>
+          <div class="opt-grid cols-3" id="dir-group">
+            <button type="button" class="seg-btn active" data-dir="de-en">
+              <span class="seg-title">Deutsch → Englisch</span>
+              <span class="seg-desc">Bedeutung auf Englisch finden</span>
+            </button>
+            <button type="button" class="seg-btn" data-dir="en-de">
+              <span class="seg-title">Englisch → Deutsch</span>
+              <span class="seg-desc">Bei Nomen immer mit Artikel</span>
+            </button>
+            <button type="button" class="seg-btn" data-dir="mixed">
+              <span class="seg-title">Gemischt</span>
+              <span class="seg-desc">Wechselt zufällig pro Frage</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Schwierigkeitsgrad -->
+        <div>
+          <div class="section-label">Schwierigkeitsgrad</div>
+          <div class="opt-grid cols-2" id="mode-group">
+            <button type="button" class="seg-btn active" data-mode="mc">
+              <span class="seg-title">Standard (Multiple Choice)</span>
+              <span class="seg-desc">1 richtige + 3 glaubwürdige falsche Antworten</span>
+            </button>
+            <button type="button" class="seg-btn" data-mode="expert">
+              <span class="seg-title">Experte (Button-Tastatur)</span>
+              <span class="seg-desc">Selbst eintippen · Nomen mit Artikel, Verben im Infinitiv</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rundenlänge & Experten-Option -->
+        <div class="grid-2">
+          <div>
+            <div class="section-label">Rundenlänge</div>
+            <div id="len-chips" class="chips"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:0.5rem;">
+            <label class="toggle-row" id="row-strict-case">
+              <input type="checkbox" id="chk-strict-case" />
+              <span>Groß-/Kleinschreibung streng bewerten (Experte)</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-color-hint" />
+              <span>Artikel-Farben bereits bei der Frage zeigen</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live-Info & Start -->
+        <div class="live-bar">
+          <div class="live-count">
+            Ausgewählte Vokabeln: <strong id="live-count">0</strong>
+          </div>
+          <button id="btn-start" type="button" class="btn-primary">
+            Runde starten →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ / EXPERTE -->
+    <section id="view-quiz" class="hidden stack fade-up">
+      <div class="quiz-top">
+        <button id="btn-quit" type="button" class="btn-pill">← Zur Auswahl</button>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-mode-label">Standard</span>
+            <span id="q-progress-text">1 / 10</span>
+          </div>
+          <div class="progress-track">
+            <div id="q-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="stats-badges">
+          <div class="stat-badge" title="Punkte">⭐ <span id="q-score">0</span></div>
+          <div class="stat-badge" title="Serie" style="background: var(--warn-soft); border-color:#fde68a; color: var(--warn);">🔥 <span id="q-streak">0</span></div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="prompt-header">
+          <div class="badges" id="q-badges"></div>
+          <div class="badges">
+            <button id="btn-tip" type="button" class="btn-pill hidden" style="min-height:34px; padding:0.25rem 0.7rem; background:var(--warn-soft); border-color:#fde68a; color:var(--warn); font-size:0.8rem;">
+              💡 Tipp
+            </button>
+          </div>
+        </div>
+
+        <div class="prompt-word-wrap">
+          <div id="q-dir-label" class="prompt-dir">Deutsch → Englisch</div>
+          <div id="q-word" class="prompt-word">der Abend</div>
+          <div id="q-pos-hint" class="prompt-hint hidden"></div>
+          <div class="prompt-actions">
+            <button id="btn-speak-q" type="button" class="btn-pill">
+              <span>🔊</span>
+              <span>Anhören</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Bereich -->
+        <div id="mc-area" class="mc-grid"></div>
+
+        <!-- Expertenmodus Bereich -->
+        <div id="expert-area" class="hidden">
+          <div id="expert-display" class="expert-input-box active" aria-live="polite">
+            <span id="expert-text"></span><span class="cursor" id="expert-cursor"></span>
+          </div>
+
+          <div id="tip-box" class="tip-box hidden"></div>
+
+          <!-- Artikel-Schnellbuttons (nur bei deutscher Nomen-Antwort) -->
+          <div id="art-quick" class="art-quick hidden">
+            <button type="button" class="art-chip der" data-art="der">der</button>
+            <button type="button" class="art-chip die" data-art="die">die</button>
+            <button type="button" class="art-chip das" data-art="das">das</button>
+          </div>
+
+          <!-- Bildschirm-Tastatur -->
+          <div id="keyboard" class="kb"></div>
+        </div>
+
+        <!-- Feedback-Bereich -->
+        <div id="feedback" class="feedback hidden fade-up">
+          <div class="fb-top">
+            <div>
+              <div id="fb-title" class="fb-title">Richtig!</div>
+              <div id="fb-detail" class="fb-detail"></div>
+            </div>
+            <button id="btn-speak-ans" type="button" class="btn-pill" style="background:#fff;">
+              <span>🔊</span>
+              <span>Lösung anhören</span>
+            </button>
+          </div>
+          <div id="fb-wordinfo" class="fb-wordinfo"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button id="btn-next" type="button" class="btn-primary" style="min-height:48px; padding:0.7rem 1.5rem;">
+              Weiter →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="kbd-hint" class="kbd-hint">Tastatur: 1–4 für Antwort · Enter oder Leertaste für Weiter</div>
+    </section>
+
+    <!-- VIEW 3: AUSWERTUNG -->
+    <section id="view-summary" class="hidden stack fade-up">
+      <div class="card" style="text-align:center;">
+        <div id="sum-emoji" style="font-size:3rem;">🎉</div>
+        <h2 id="sum-title" style="font-size:1.75rem; font-weight:900; margin-top:0.25rem;">Super gemacht!</h2>
+        <p id="sum-sub" style="color:var(--text-muted); font-weight:600; margin-top:0.2rem;"></p>
+
+        <div class="summary-stats">
+          <div class="sum-box">
+            <div id="sum-score" class="sum-val">0/0</div>
+            <div class="sum-lbl">Richtig</div>
+          </div>
+          <div class="sum-box">
+            <div id="sum-pct" class="sum-val" style="color:var(--indigo);">0%</div>
+            <div class="sum-lbl">Trefferquote</div>
+          </div>
+          <div class="sum-box" style="background:var(--warn-soft); border-color:#fde68a;">
+            <div id="sum-streak" class="sum-val" style="color:var(--warn);">0</div>
+            <div class="sum-lbl">Längste Serie</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:1.4rem;">
+          <button id="btn-retry-wrong" type="button" class="btn-primary hidden" style="background:linear-gradient(135deg,#e11d48,#be123c); box-shadow:0 6px 16px rgba(225,29,72,0.25);">
+            Falsche Wörter nochmal üben
+          </button>
+          <button id="btn-new-round" type="button" class="btn-teal">Neue Runde</button>
+          <button id="btn-to-start" type="button" class="btn-secondary">Zur Auswahl</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:0.5rem;">Wörter dieser Runde</h3>
+        <div id="sum-list" class="err-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: DURCHSUCHBARE WORTLISTE -->
+  <div id="modal-wl" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:900;">Wortliste (Beste Freunde PLUS A1.1)</h3>
+          <div id="wl-count" style="font-size:0.78rem; color:var(--text-muted); font-weight:700;"></div>
+        </div>
+        <button id="btn-close-wl" type="button" class="btn-pill" style="min-height:38px; padding:0.25rem 0.7rem;">✕</button>
+      </div>
+      <div class="modal-filters">
+        <input id="wl-search" type="search" placeholder="Deutsch oder Englisch suchen..." />
+        <select id="wl-lesson">
+          <option value="all">Alle Lektionen</option>
+        </select>
+        <select id="wl-pos">
+          <option value="all">Alle Wortarten</option>
+        </select>
+        <select id="wl-italic">
+          <option value="all">Alle Wörter</option>
+          <option value="0">Nur Lernwortschatz</option>
+          <option value="1">Nur kursiv / Zusatz</option>
+        </select>
+      </div>
+      <div class="modal-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Deutsch</th>
+              <th>Englisch</th>
+              <th>Wortart</th>
+              <th>Buch</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="wl-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VOLLSTÄNDIGER DATENSATZ (Beste Freunde PLUS A1.1, S. 67–73)
+    // =========================================================================
+    const RAW_DATA = `ab|||from / starting at|prep|prep|5 2a|0
+Abend|der|-e|evening|n|time|Start 6a|0
+Abendessen|das|-|dinner|n|food|9 3a|0
+aber|||but|conj|conj|3 1a|0
+Abteilung|die|-en|department|n|object|5 9|0
+ach|||oh|excl|excl|4 8a|0
+acht|||eight|num|num|Start 11a|0
+achtzehn|||eighteen|num|num|Start 11b|0
+achtzig|||eighty|num|num|8 6a|0
+äh|||er / um|excl|excl|1 8b|1
+Ah!|||ah!|excl|excl|1 8b|1
+Ahnung|die|-en|idea / clue|n|abstract|1 3b|0
+Akkusativ|der|-e|accusative|n|grammar|AeB 2|1
+allein|||alone|adj|adj|6 12c|0
+alles|||everything|pron|pron|5 5a|0
+alles klar|||all right / got it|phr|phr|3 6a|0
+also|||so / well|conj|conj|5 2a|0
+alt|||old|adj|adj|4 7|0
+Alter|das|Sg.|age|n|school|Einstieg 1|0
+am (+ Datum/Tag/Tageszeit)|||on / in the|prep|prep|4 11a|0
+an|||at / on|prep|prep|Fk 3 1a|0
+Ananas|die|-|pineapple|n|food|3 1a|0
+Ananassaft|der|-̈e|pineapple juice|n|drink|3 1a|0
+andere|||other|adj|adj|2 5a|0
+anstrengend|||exhausting / tiring|adj|adj|5 5a|0
+Antwort|die|-en|answer|n|school|2 13|0
+Anzeige|die|-n|advertisement / ad|n|media|4 7b|0
+Apfel|der|-̈|apple|n|food|8 1a|0
+Apfelsaft|der|-̈e|apple juice|n|drink|8 1a|0
+April|der|-e|April|n|month|Start 9a|0
+Arbeit|die|-en|work / job|n|abstract|9 7a|0
+Architekt|der|-en|architect (m.)|n|job|7 1b|0
+Architektin|die|-nen|architect (f.)|n|job|7 1b|0
+Artikel|der|-|article (grammar)|n|grammar|AeB 1|1
+Arzt|der|-̈e|doctor (m.)|n|job|7 5|0
+Ärztin|die|-nen|doctor (f.)|n|job|7 5|0
+au ja|||oh yes!|phr|phr|6 12c|0
+auch|||also / too|adv|adv|2 1a|0
+auf (auf Platz 1)|||in / on (1st place)|prep|prep|2 1a|0
+auf (lokal)|||on (location)|prep|prep|Fk 3 1a|0
+auf Wiedersehen|||goodbye|phr|phr|8 9b|0
+Aufgabe|die|-n|task / exercise|n|school|2 10b|0
+aufräumen|||to tidy up|v|v|9 7a|0
+aufstehen|||to get up|v|v|9 7a|0
+Auge|das|-n|eye|n|object|Einstieg 1|0
+August|der|-e|August|n|month|Start 9a|0
+aus|||from (origin)|prep|prep|1 8b|0
+ausmachen|||to turn off|v|v|9 7a|0
+Aussagesatz|der|-̈e|declarative sentence|n|grammar|AeB 1|1
+Australien|das|Sg.|Australia|n|country|3 1a|0
+Badminton|das|Sg.|badminton|n|sport|2 13|0
+bald|||soon|adv|adv|1 8b|0
+Banane|die|-n|banana|n|food|8 4a|0
+Bananenmilch|die|Sg.|banana milk|n|drink|8 4a|0
+Basketball|der||basketball|n|sport|2 1|0
+Baum|der|-̈e|tree|n|object|Fk 3 1a|0
+bei|||at / near / with|prep|prep|2 1|0
+bei (+ Person)|||at someone's place|prep|prep|6 8a|0
+Beispiel|das|-e|example|n|school|Fk Laura 1|0
+Berg|der|-e|mountain|n|object|Fk 1 1|0
+Beruf|der|-e|profession / occupation|n|job|7 5|0
+besonders|||especially|adv|adv|5 5a|0
+bestimmter Artikel|der|-|definite article|n|grammar|AeB 1|1
+Bild|das|-er|picture / image|n|media|Fk 1 1|0
+Bio(logie)|die|Sg.|biology|n|subject|4 1|0
+bis|||until / to|prep|prep|5 5a|0
+bis bald|||see you soon|phr|phr|1 8b|0
+bisschen|||a little / a bit|adv|adv|8 13a|0
+bitte|||please / you're welcome|adv|adv|Start 3a|0
+blau|||blue|adj|color|Start 13a|0
+Bleistift|der|-e|pencil|n|school|5 7a|0
+Block|der|-̈e|notepad|n|school|5 7a|0
+blöd|||stupid / silly|adj|adj|1 3b|0
+blond|||blond|adj|adj|Einstieg 1|0
+brauchen|||to need|v|v|4 7|0
+braun|||brown|adj|color|Start 13a|0
+Breakdance|der|Sg.|breakdance|n|sport|Einstieg 3|1
+Breakdance-Elite|die|-en|breakdance elite|n|sport|7 8|1
+Brot|das|-e|bread|n|food|9 2a|0
+Brötchen|das|-|bread roll|n|food|9 2a|0
+Bruder|der|-̈|brother|n|family|Einstieg 1|0
+Buch|das|-̈er|book|n|school|8 13a|0
+Canyoning|das|Sg.|canyoning|n|sport|2 13|1
+Cello|das|-s|cello|n|music|5 5a|1
+Cent|der|-|cent|n|abstract|8 10|0
+China|das|Sg.|China|n|country|7 9|0
+Chinesisch|das|Sg.|Chinese (language)|n|lang|4 9a|0
+Chips|die|Pl.|chips / crisps|n|food|8 11|0
+Choreografie|die|-n|choreography|n|music|7 10a|1
+Cola|die|-s|cola|n|drink|8 1a|0
+Comic|der|-s|comic|n|media|Einstieg 3|0
+Computer|der|-|computer|n|media|Einstieg 2|0
+Computerabteilung|die|-en|computer department|n|object|5 9|0
+Computer-Spezialist|der|-en|computer specialist|n|job|4 5b|1
+Computerspiel|das|-e|computer game|n|media|6 12b|0
+cool|||cool|adj|adj|1 3b|0
+Cousin|der|-s|cousin (m.)|n|family|7 2a|0
+Cousine|die|-n|cousin (f.)|n|family|7 2a|0
+da|||there / here|adv|adv|1 3b|0
+dabei|||with it / present|adv|adv|7 8|0
+Dank|der|Sg.|thanks|n|abstract|Start 3a|0
+danke|||thank you|phr|phr|Einstieg 3|0
+dann|||then|adv|adv|1 8b|0
+das|||the (neuter)|art|art|Start 1a|0
+das ist|||that is / this is|phr|phr|Start 1a|0
+dazu|||with that / in addition|adv|adv|9 3a|0
+dein/deine|||your (sg. informal)|pron|pron|Projekt 1 2a|0
+denken|||to think|v|v|5 8a|0
+denn (Modalpartikel)|||really / then (particle)|adv|adv|6 2a|0
+der|||the (masculine)|art|art|1 3b|0
+Deutsch|das|Sg.|German (language)|n|lang|3 6a|0
+Deutschland|das|Sg.|Germany|n|country|3 4c|0
+Dezember|der|-|December|n|month|Start 9a|0
+dich|||you (acc. sg.)|pron|pron|4 7|0
+dick|||thick / fat|adj|adj|9 3a|0
+die|||the (feminine / pl.)|art|art|1 3b|0
+Dienstag|der|-e|Tuesday|n|day|Start 6a|0
+dieser/diese/dieses|||this / these|pron|pron|2 13|0
+Diskussion|die|-en|discussion|n|abstract|5 1b|1
+doch (Antwortpartikel)|||yes (after a negative)|adv|adv|4 8a|0
+doch (Modalpartikel)|||after all / really|adv|adv|3 4c|0
+Donnerstag|der|-e|Thursday|n|day|Start 6a|0
+doof|||dumb / annoying|adj|adj|Einstieg 2|0
+drei|||three|num|num|Start 11a|0
+dreißig|||thirty|num|num|8 6a|0
+dreizehn|||thirteen|num|num|Start 11b|0
+du|||you (informal sg.)|pron|pron|1 8b|0
+Durst|der|Sg.|thirst|n|abstract|8 2|0
+duschen|||to shower|v|v|9 7a|0
+DVD|die|-s|DVD|n|media|6 2a|0
+echt|||real / genuinely|adj|adj|5 8a|0
+egal|||doesn't matter|adj|adj|7 10a|0
+eigentlich|||actually|adv|adv|9 3a|0
+ein/eine|||a / an|art|art|Fk 1 1|0
+eine Null sein|||to be terrible at sth.|phr|phr|2 5a|1
+einfach|||easy / simple|adj|adj|Fk 1 1|0
+einkaufen|||to go shopping|v|v|9 7a|0
+einmal|||once|adv|adv|5 5a|0
+eins|||one|num|num|Start 11a|0
+Einwohner|der|-|inhabitant|n|job|Fk 1 1|0
+Eis|das|Sg.|ice cream|n|food|8 11|0
+Eistee|der|-s|iced tea|n|drink|8 1a|0
+Eiswürfel|der|-|ice cube|n|object|8 4a|0
+elf|||eleven|num|num|Start 11b|0
+Eltern|die|Pl.|parents|n|family|7 2a|0
+E-Mail|die|-s|email|n|media|Fk 1 1|0
+Ende|das|-n|end|n|time|Start 6a|0
+endlich|||finally|adv|adv|5 9|0
+Endung|die|-en|ending (grammar)|n|grammar|AeB 3|1
+Energie|die|-n|energy|n|abstract|7 10a|1
+England|das|Sg.|England|n|country|4 8a|0
+Englisch|das|Sg.|English (language)|n|lang|Einstieg 2|0
+Entschuldigung|die|-en|apology / excuse me|n|abstract|8 13a|0
+er|||he|pron|pron|2 1a|0
+Erdkunde|die|Sg.|geography (school subject)|n|subject|Fk 2 1|0
+es|||it|pron|pron|9 5b|0
+es gibt|||there is / there are|phr|phr|Fk 1 1|0
+es ist (+ Uhrzeit)|||it is (o'clock)|phr|phr|6 10a|0
+essen|||to eat|v|v|9 3a|0
+Essen|das|-|food / meal|n|food|9 9a|0
+Ethik|die|Sg.|ethics|n|subject|4 1|1
+etwas|||something / a bit|pron|pron|8 9b|0
+Euro|der|-|euro|n|abstract|8 5|0
+Europa|das|Sg.|Europe|n|country|3 5|0
+Fabrik|die|-en|factory|n|object|Fk 3 1a|0
+fahren|||to drive / ride|v|v|Fk 1 1|0
+Fahrrad|das|-̈er|bicycle|n|object|1 5a|0
+falsch|||wrong / false|adj|adj|2 12|0
+Familie|die|-n|family|n|family|7 3a|0
+Fan|der|-s|fan|n|abstract|5 5a|0
+fantastisch|||fantastic|adj|adj|9 5b|0
+Fantasy|die|Sg.|fantasy|n|media|5 5a|1
+Farbe|die|-n|color|n|abstract|9 9a|0
+Februar|der|-e|February|n|month|Start 9a|0
+feminin|||feminine|adj|adj|AeB 1|1
+Fernseher|der|-|television / TV|n|media|9 7a|0
+fertig sein|||to be finished / ready|phr|phr|6 12a|0
+Film|der|-e|film / movie|n|media|5 2a|0
+finden|||to find / think|v|v|Einstieg 2|0
+Fisch|der|-e|fish|n|food|9 2a|0
+Flasche|die|-n|bottle|n|object|8 9b|0
+Fleisch|das|Sg.|meat|n|food|9 2a|0
+fliegen|||to fly|v|v|5 2a|0
+Flugzeug|das|-e|airplane|n|object|5 2a|0
+Form|die|-en|form|n|grammar|AeB 3|1
+Forum|das|Foren|forum|n|media|Einstieg 3|0
+Foto|das|-s|photo|n|media|1 5a|0
+Frage|die|-n|question|n|school|AeB 1|0
+fragen|||to ask|v|v|Fk 2 2|0
+Französisch|das|Sg.|French (language)|n|lang|Fk 1 1|0
+Frau|die|-en|woman / Mrs.|n|family|5 2a|0
+frei|||free|adj|adj|4 11a|0
+Freitag|der|-e|Friday|n|day|Start 6a|0
+Freizeit|die|Sg.|free time / leisure|n|time|9 7a|0
+Fremdsprache|die|-n|foreign language|n|lang|Einstieg 3|0
+Freund|der|-e|friend (m.)|n|family|3 1a|0
+Freundin|die|-nen|friend (f.)|n|family|3 1a|0
+Frühling|der|-e|spring|n|season|Start 10b|0
+Frühstück|das|Sg.|breakfast|n|food|9 3a|0
+Füller|der|-|fountain pen|n|school|5 7a|0
+fünf|||five|num|num|Start 11b|0
+Fünfkampf|der|-̈e|pentathlon|n|sport|2 13|1
+fünfzehn|||fifteen|num|num|Start 11b|0
+fünfzig|||fifty|num|num|8 5a|0
+für|||for|prep|prep|Projekt 1 2a|0
+furchtbar|||terrible / awful|adj|adj|8 13a|0
+Fußball|der|-̈e|football / soccer|n|sport|Einstieg 1|0
+Fußballspieler|der|-|football player (m.)|n|job|7 11|0
+Fußballspielerin|die|-nen|football player (f.)|n|job|7 11|0
+ganz|||quite / completely|adv|adv|4 3|0
+Ganztagsschule|die|-n|all-day school|n|school|Fk 2 2|0
+geben|||to give|v|v|3 6a|0
+geboren|||born|adj|adj|Projekt 3 1|0
+gehen|||to go / walk|v|v|2 10a|0
+gehen (das geht)|||to work out / be okay|phr|phr|6 2a|0
+gelb|||yellow|adj|color|Start 13a|0
+Geld|das|Sg.|money|n|abstract|8 5|0
+Gemüse|das|-|vegetables|n|food|9 2a|0
+Gemüsesuppe|die|-n|vegetable soup|n|food|Film 3 1b|0
+genau|||exactly|adv|adv|Fk 2 2|0
+Genitiv|der|-e|genitive|n|grammar|AeB 3|1
+genug|||enough|adv|adv|8 5|0
+Geografie|die|Sg.|geography|n|subject|3 4a|0
+gerade|||right now / straight|adv|adv|2 10a|0
+gern|||gladly / like to|adv|adv|2 1|0
+Geschichte|die|Sg.|history / story|n|subject|4 1|0
+Geschwister|die|Pl.|siblings|n|family|Einstieg 1|0
+gesund|||healthy|adj|adj|Fk 3 1a|0
+gewinnen|||to win|v|v|2 1|0
+Gitarre|die|-n|guitar|n|music|1 2a|0
+Glas|das|-̈er|glass|n|object|8 4b|0
+glauben|||to believe|v|v|7 9|0
+gleich|||in a moment / same|adv|adv|6 12a|0
+Glück|das|Sg.|luck / happiness|n|abstract|7 10a|0
+grau|||gray|adj|color|Start 13a|0
+Griechenland|das|Sg.|Greece|n|country|7 8|0
+Griechisch|das|Sg.|Greek (language)|n|lang|4 9a|0
+Großeltern|die|Pl.|grandparents|n|family|7 2a|0
+Großmutter|die|-̈|grandmother|n|family|7 2a|0
+Großvater|der|-̈|grandfather|n|family|7 2a|0
+gruezi|||hello (Swiss)|phr|phr|Fk 1 1|1
+grün|||green|adj|color|Start 13a|0
+Gruppe|die|-n|group|n|abstract|4 7|0
+gut|||good|adj|adj|Einstieg 2|0
+gute Nacht|||good night|phr|phr|Start 6b|0
+guten Abend|||good evening|phr|phr|Start 6b|0
+guten Morgen|||good morning|phr|phr|Start 6b|0
+guten Tag|||good day / hello|phr|phr|Start 6b|0
+Gymnasium|das|Gymnasien|grammar school / high school|n|school|2 1|0
+Haar|das|-e|hair|n|object|Einstieg 1|0
+haben|||to have|v|v|Fk 1 1|0
+halb|||half|adj|adj|6 7a|0
+Halle|die|-n|hall|n|object|7 10|0
+hallo|||hello|phr|phr|Start 1a|0
+Hamburger|der|-|hamburger|n|food|Projekt 3 1|0
+Handball|der||handball|n|sport|2 13|0
+Handy|das|-s|mobile phone|n|media|Film 2 3|0
+hassen|||to hate|v|v|Einstieg 2|0
+Hauptstadt|die|-̈e|capital city|n|country|Fk 1 1|0
+Hausarbeit|die|-en|housework / chores|n|abstract|9 7a|0
+Hausaufgabe|die|-n|homework|n|school|Fk 2 2|0
+Hausfrau|die|-en|housewife / homemaker|n|job|7 5|0
+Hausmann|der|-̈er|househusband|n|job|7 5|0
+Heft|das|-e|notebook / exercise book|n|school|5 7a|0
+heißen|||to be called|v|v|1 8b|0
+Herbst|der|-e|autumn / fall|n|season|Start 10b|0
+Herr|der|-en|man / Mr. / gentleman|n|job|8 11|0
+heute|||today|adv|adv|2 11|0
+hey|||hey|phr|phr|Start 6b|1
+hi|||hi|phr|phr|1 8b|1
+hier|||here|adv|adv|2 1|0
+Hilfe|die|-n|help|n|abstract|8 13a|0
+Hip-Hop|der|Sg.|hip-hop|n|music|3 6a|1
+Hipp hipp hurra!|||hip hip hooray!|phr|phr|2 1|1
+hm, ja|||hm, yes|phr|phr|1 3b|1
+Hobby|das|-s|hobby|n|sport|Einstieg 1|0
+Hockey|das|Sg.|hockey|n|sport|2 3|0
+Höflichkeitsform|die|-en|polite form|n|grammar|AeB 3|1
+hoi|||hi (Swiss)|phr|phr|Fk 1 1|1
+hören|||to hear / listen|v|v|3 1a|0
+hundert|||hundred|num|num|8 6a|0
+ich|||I|pron|pron|Start 1a|0
+ihr|||you (pl. informal)|pron|pron|2 11|0
+ihr/ihre|||her / their|pron|pron|9 9b|0
+immer|||always|adv|adv|8 12|0
+in (lokal)|||in (location)|prep|prep|3 1a|0
+in (temporal)|||in (time)|prep|prep|Fk 1 1|0
+Info|die|-s|information / info|n|media|4 7|0
+Informatik|die|Sg.|computer science / IT|n|subject|Einstieg 2|0
+intelligent|||intelligent|adj|adj|5 5a|0
+interessant|||interesting|adj|adj|1 3b|0
+Internet|das|Sg.|internet|n|media|Fk 1 1|0
+Interview|das|-s|interview|n|media|2 1|0
+Italienisch|das|Sg.|Italian (language)|n|lang|4 9a|0
+ja|||yes|adv|adv|Start 9d|0
+Ja/Nein-Frage|die|-n|yes/no question|n|grammar|AeB 1|1
+Jahr|das|-e|year|n|time|4 7|0
+Januar|der|-e|January|n|month|Start 9a|0
+Japan|das|Sg.|Japan|n|country|Einstieg 3|0
+Japanisch|das|Sg.|Japanese (language)|n|lang|Einstieg 3|0
+jeder/jedes/jede|||every / each|pron|pron|Fk 2 2|0
+jetzt|||now|adv|adv|3 1a|0
+Job|der|-s|job|n|job|5 5a|0
+Judo|das|Sg.|judo|n|sport|7 1b|0
+Jugendliche|der/die|-n|teenager / youth|n|job|Fk 3 1a|0
+Juli|der|-s|July|n|month|Start 9a|0
+Junge|der|-n|boy|n|family|1 2a|0
+Juni|der|-s|June|n|month|Start 9a|0
+Kaffee|der|-s|coffee|n|drink|8 1a|0
+Kakao|der|-s|cocoa / hot chocolate|n|drink|8 1a|0
+kalt|||cold|adj|adj|9 5b|0
+Kamel|das|-e|camel|n|object|8 13a|0
+Kapitän|der|-e|captain|n|job|Einstieg 2|0
+Karate|das|Sg.|karate|n|sport|2 3a|0
+Karateklub|der|-s|karate club|n|sport|Einstieg 3|1
+Karibik-Cocktail|der|-s|Caribbean cocktail|n|drink|8 1b|1
+Kärtchen|das|-|little card|n|object|6 10b|0
+Kartoffel|die|-n|potato|n|food|9 5b|0
+Kartoffelsalat|der|-e|potato salad|n|food|Film 3 1b|0
+kaufen|||to buy|v|v|5 11|0
+Kaugummi|der|-s|chewing gum|n|food|8 9a|0
+kein/keine|||no / not a|art|art|2 11|0
+keine Ahnung|||no idea|phr|phr|1 3b|0
+Kenia|das|Sg.|Kenya|n|country|7 9|0
+kennen|||to know (be familiar with)|v|v|Fk 1 1|0
+Kennzeichen|das|-|license plate|n|object|Fk 1 1|0
+Kick|der|-s|kick / thrill|n|sport|3 6|1
+Kind|das|-er|child|n|family|Fk 3 1a|0
+Kindergarten|der|-̈|kindergarten|n|school|Fk 3 1a|0
+Kino|das|-s|cinema / movie theater|n|media|8 12|0
+Kiosk|der|-e|kiosk / newsstand|n|object|WH 3 L2|0
+klar|||clear / sure|adj|adj|1 8b|0
+Klasse|die|-n|class / grade|n|school|2 1|0
+klein|||small / little|adj|adj|Fk 1 1|0
+klettern|||to climb|v|v|Einstieg 1|0
+Klub|der|-s|club|n|sport|Einstieg 3|0
+Koch|der|-̈e|cook / chef (m.)|n|job|7 5|0
+Kochbuch|das|-̈er|cookbook|n|school|Fk 3 1a|0
+kochen|||to cook|v|v|9 7a|0
+Köchin|die|-nen|cook / chef (f.)|n|job|7 5|0
+Kochkurs|der|-e|cooking class|n|school|Fk 3 1a|0
+kommen|||to come|v|v|1 8b|0
+können (Vorschlag)|||can / be able to (suggestion)|v|v|Fk 1 1|0
+kosten|||to cost|v|v|8 10|0
+Kuchen|der|-|cake|n|food|9 2a|0
+Kuh|die|-̈e|cow|n|object|Fk 3 1a|0
+Kuli|der|-s|ballpoint pen|n|school|5 7a|0
+Kunst|die|-̈e|art|n|music|7 10a|0
+Kunst(erziehung)|die|Sg.|art (school subject)|n|subject|4 1|0
+Kurs|der|-e|course|n|school|Fk 3 1a|0
+lachen|||to laugh|v|v|3 6a|0
+Lampe|die|-n|lamp|n|object|1 2a|0
+Land|das|-̈er|country / countryside|n|country|Fk 1 1|0
+lange|||for a long time|adv|adv|9 7a|0
+langweilig|||boring|adj|adj|4 3|0
+leben|||to live (be alive)|v|v|Fk 3 1a|0
+Lehrer|der|-|teacher (m.)|n|job|7 5|0
+Lehrerin|die|-nen|teacher (f.)|n|job|7 5|0
+leidtun|||to be sorry|v|v|6 2a|0
+lernen|||to learn / study|v|v|6 1|0
+Lernzeit|die|-en|study time|n|time|Fk 2 1|1
+lesen|||to read|v|v|Einstieg 3|0
+lieben|||to love|v|v|3 6a|0
+lieber|||rather / prefer|adv|adv|3 6a|0
+Lieblingsessen|das|-|favorite food|n|food|9 9a|0
+Lieblingsfarbe|die|-n|favorite color|n|abstract|9 9a|0
+Lieblingswort|das|-̈er|favorite word|n|school|9 9a|0
+Liechtenstein|das|Sg.|Liechtenstein|n|country|3 4c|0
+Lied|das|-er|song|n|music|3 6a|0
+lila|||purple|adj|color|Start 13a|0
+Limo|die|-s|soda / pop|n|drink|8 1a|0
+Limonade|die|-n|lemonade|n|drink|8 4a|0
+Lineal|das|-e|ruler|n|school|5 7a|0
+Liter|der|-|liter|n|abstract|8 4a|0
+losgehen|||to start / set off|v|v|5 2a|0
+Lust|die|-̈e|desire / mood (for sth.)|n|abstract|2 11|0
+lustig|||funny|adj|adj|3 1a|0
+machen|||to make / do|v|v|2 1|0
+Mädchen|das|-|girl|n|family|1 5a|0
+Mai|der|-e|May|n|month|Start 9a|0
+mal|||just (particle)|adv|adv|1 3b|0
+man|||one / people (indef.)|pron|pron|Start 3a|0
+manchmal|||sometimes|adv|adv|Einstieg 2|0
+Manga|das|-s|manga|n|media|Einstieg 3|1
+Mango|die|-s|mango|n|food|8 4a|0
+Mangosaft|der|-̈e|mango juice|n|drink|8 4a|0
+Mann|der|-̈er|man / husband|n|family|5 2a|0
+Marker|der|-|highlighter / marker|n|school|5 7a|0
+Marmelade|die|-n|jam / marmalade|n|food|9 2a|0
+März|der|-e|March|n|month|Start 9a|0
+maskulin|||masculine|adj|adj|AeB 1|1
+Master-Turnier|das|-e|master tournament|n|sport|7 8|1
+Mathe|die|Sg.|math|n|subject|2 5a|0
+Mathematik|die|Sg.|mathematics|n|subject|Einstieg 1|0
+mehr|||more|adv|adv|8 8|0
+mein/meine|||my|pron|pron|Fk 1 1|0
+meinen|||to mean|v|v|1 1|0
+meistens|||mostly / usually|adv|adv|9 7a|0
+mich|||me (acc.)|pron|pron|Einstieg 2|0
+Milch|die|Sg.|milk|n|drink|8 1a|0
+Mineralwasser|das|Sg.|mineral water|n|drink|8 1a|0
+mir|||to me (dat.)|pron|pron|Fk 1 1|0
+Mist|der|Sg.|darn / rubbish|n|abstract|6 10a|0
+mit|||with|prep|prep|2 1|0
+Mitglied|das|-er|member|n|abstract|Einstieg 3|0
+Mitglieder-Porträt|das|-s|member portrait|n|media|Einstieg 3|1
+Mittag|der|-e|noon / midday|n|time|6 6|0
+Mittagessen|das|-|lunch|n|food|9 3a|0
+Mittagspause|die|-n|lunch break|n|time|Fk 2 1|0
+Mittagsruhe|die|Sg.|midday rest / nap|n|time|9 7a|0
+Mittwoch|der|-e|Wednesday|n|day|Start 6a|0
+möchten|||would like|v|v|2 10a|0
+Modalverb|das|-en|modal verb|n|grammar|AeB 2|1
+Mode|die|-n|fashion|n|abstract|2 1a|0
+modern|||modern|adj|adj|2 13|0
+mögen|||to like|v|v|8 3|0
+Mond|der|-e|moon|n|object|3 6a|0
+Monopoly®|das|Sg.|Monopoly|n|media|1 13a|1
+Montag|der|-e|Monday|n|day|Start 6a|0
+morgen|||tomorrow|adv|adv|6 2a|0
+Morgen|der|-|morning|n|time|6 6|0
+Mountainbike|das|-s|mountain bike|n|object|Fk 1 1|0
+Musical|das|-s|musical|n|media|5 1b|1
+Musik|die|Sg.|music|n|subject|Einstieg 1|0
+müssen|||must / to have to|v|v|6 2a|0
+mutig|||brave / courageous|adj|adj|5 5a|1
+Mutter|die|-̈|mother|n|family|6 10a|0
+na|||well|excl|excl|1 8b|1
+na ja|||well, yeah|phr|phr|2 13|1
+na toll|||oh great (sarcastic)|phr|phr|6 12c|1
+Nachmittag|der|-e|afternoon|n|time|6 5|0
+Nachricht|die|-en|message / news|n|media|6 7a|0
+Nacht|die|-̈e|night|n|time|6 6|0
+Name|der|-n|name|n|school|Einstieg 1|0
+nass|||wet|adj|adj|8 13a|0
+natürlich|||of course / naturally|adv|adv|2 1|0
+Negation|die|-en|negation|n|grammar|AeB 1|1
+Negativartikel|der|Sg.|negative article|n|grammar|AeB 3|1
+nein|||no|adv|adv|Start 9d|0
+nerven|||to annoy|v|v|7 3a|1
+neu|||new|adj|adj|4 7|0
+neun|||nine|num|num|Start 11b|0
+neunzehn|||nineteen|num|num|Start 11b|0
+neunzig|||ninety|num|num|8 6a|0
+neutral|||neuter|adj|adj|AeB 1|1
+nicht|||not|adv|adv|2 5a|0
+nichts|||nothing|pron|pron|2 10c|0
+nie|||never|adv|adv|5 5a|0
+niemand|||nobody|pron|pron|7 1b|0
+noch|||still / yet|adv|adv|5 13|0
+noch einmal|||once again|phr|phr|Film 2 3|0
+Nomen|das|-|noun|n|grammar|AeB 1|1
+Nominativ|der|-e|nominative|n|grammar|AeB 1|1
+normal|||normal|adj|adj|5 5a|0
+November|der|-|November|n|month|Start 9a|0
+null|||zero|num|num|Start 11b|0
+Nummer|die|-n|number|n|school|2 1|0
+nur|||only|adv|adv|2 5a|0
+Obst|das|Sg.|fruit|n|food|9 2a|0
+oder|||or|conj|conj|1 8b|0
+ohne|||without|prep|prep|Fk 3 1a|0
+o.k.|||o.k.|adj|adj|5 13|1
+okay|||okay|adj|adj|2 5a|0
+Oktober|der|-|October|n|month|Start 9a|0
+Oma|die|-s|grandma|n|family|7 2a|0
+Onkel|der|-|uncle|n|family|7 1a|0
+Opa|der|-s|grandpa|n|family|7 1a|0
+orange|||orange (color)|adj|color|Start 13a|0
+Orange|die|-n|orange (fruit)|n|food|8 1a|0
+Orangensaft|der|-̈e|orange juice|n|drink|8 1a|0
+Ort|der|-e|place / town|n|country|Einstieg 1|0
+Österreich|das|Sg.|Austria|n|country|3 4c|0
+Österreicher|der|-|Austrian (m.)|n|job|Fk 1 1|0
+Pause|die|-n|break / recess|n|time|Fk 2 1|0
+Personalpronomen|das|-|personal pronoun|n|grammar|AeB 1|1
+Physik|die|Sg.|physics|n|subject|4 1|0
+Pingpong|das|Sg.|ping-pong|n|sport|3 6a|1
+Pizza|die|-s|pizza|n|food|Film 2 3|0
+Planet|der|-en|planet|n|object|Einstieg 2|0
+Platz|der|-̈e|place / seat / square|n|object|2 1|0
+Plural|der|-e|plural|n|grammar|AeB 3|1
+Polen|das|Sg.|Poland|n|country|7 8|0
+Popcorn|das|Sg.|popcorn|n|food|8 11|0
+Porträt|das|-s|portrait|n|media|9 7a|0
+Possessivartikel|der|-|possessive article|n|grammar|AeB 3|1
+Präposition|die|-en|preposition|n|grammar|AeB 1|1
+Prinzessin|die|-nen|princess|n|job|5 2a|0
+Profi|der|-s|pro / professional|n|job|2 13|0
+Projekt|das|-e|project|n|school|Fk 3 1a|0
+Quiz|das|-|quiz|n|school|5 1b|0
+Racketlon|das|Sg.|racketlon|n|sport|2 13|1
+Radiergummi|der|-s|eraser|n|school|5 7a|0
+Raumschiff|das|-e|spaceship|n|object|Einstieg 2|0
+registrieren|||to register|v|v|8 12|1
+Reis|der|Sg.|rice|n|food|9 2a|0
+Religion|die|-en|religion|n|subject|4 1|0
+Rhythmus|der|Rhythmen|rhythm|n|music|7 10a|1
+richtig|||right / correct|adj|adj|2 1|0
+Rockmusik|die|Sg.|rock music|n|media|3 1a|0
+Rock'n'Roll|der|Sg.|rock 'n' roll|n|media|3 6a|1
+Rolle|die|-n|role|n|abstract|5 5a|0
+rot|||red|adj|color|Start 13a|0
+Rucksack|der|-̈e|backpack|n|object|1 5a|0
+Russisch|das|Sg.|Russian (language)|n|lang|4 9a|0
+Russland|das|Sg.|Russia|n|country|7 9|0
+Sache|die|-n|thing / matter|n|abstract|8 13a|0
+Saft|der|-̈e|juice|n|drink|8 1a|0
+sagen|||to say|v|v|5 5a|0
+Salat|der|-e|salad|n|food|9 5b|0
+Samstag|der|-e|Saturday|n|day|Start 6a|0
+Satz|der|-̈e|sentence|n|school|AeB 2|0
+sauer|||angry / sour|adj|adj|6 11a|0
+Saxofon|das|-e|saxophone|n|music|1 13a|0
+schade|||a pity / too bad|adj|adj|6 2a|0
+schau mal|||look!|phr|phr|1 3|0
+schauen|||to look / watch|v|v|6 1|0
+Schere|die|-n|scissors|n|school|5 7a|0
+Schiff|das|-e|ship|n|object|5 2a|0
+schlafen|||to sleep|v|v|9 3a|0
+Schlagzeug|das|-e|drums / drum kit|n|music|3 5|0
+Schloss|das|-̈er|castle|n|object|Fk 1 1|0
+Schluss|der|-̈e|end / finish|n|time|9 7a|0
+schmecken|||to taste (good)|v|v|8 4b|0
+Schnitzel|das|-|schnitzel|n|food|Film 3 1b|0
+Schokolade|die|-en|chocolate|n|food|8 11|0
+schon|||already|adv|adv|4 8a|0
+schön|||beautiful / nice|adj|adj|Start 6b|0
+schreiben|||to write|v|v|Start 3a|0
+Schreibwaren|die|Pl.|stationery|n|school|5 7a|0
+Schule|die|-n|school|n|school|Einstieg 1|0
+Schüler|der|-|student / pupil (m.)|n|job|2 1|0
+Schülerin|die|-nen|student / pupil (f.)|n|job|2 1|0
+Schülerzeitung|die|-en|school newspaper|n|school|2 1|0
+schwarz|||black|adj|color|Start 13a|0
+Schweden|das|Sg.|Sweden|n|country|5 5b|0
+Schwedisch|das|Sg.|Swedish (language)|n|lang|5 5a|0
+Schweiz|die|Sg.|Switzerland|n|country|3 4c|0
+Schwester|die|-n|sister|n|family|7 2a|0
+schwimmen|||to swim|v|v|2 3a|0
+Science-Fiction|die|Sg.|science fiction|n|media|5 1b|1
+sechs|||six|num|num|Start 11a|0
+sechzehn|||sixteen|num|num|Start 11b|0
+sechzig|||sixty|num|num|8 6a|0
+sehen|||to see|v|v|4 5a|0
+sehr|||very|adv|adv|Fk 1 1|0
+sein|||to be|v|v|Start 1a|0
+sein/seine|||his / its|pron|pron|9 9b|0
+seit|||since / for|prep|prep|8 12|0
+Sekretär|der|-e|secretary (m.)|n|job|7 6|0
+Sekretärin|die|-nen|secretary (f.)|n|job|7 6|0
+September|der|-|September|n|month|Start 9a|0
+Serie|die|-n|TV series|n|media|Einstieg 2|0
+servus|||hi / bye (Bavarian)|phr|phr|Fk 1 1|1
+Sessel|der|-|armchair|n|object|1 2a|0
+sie (Sg.)|||she|pron|pron|2 1a|0
+sie (Pl.)|||they|pron|pron|3 1a|0
+Sie|||you (formal)|pron|pron|8 9b|0
+sieben|||seven|num|num|Start 11a|0
+siebzehn|||seventeen|num|num|Start 11b|0
+siebzig|||seventy|num|num|8 6a|0
+singen|||to sing|v|v|Einstieg 1|0
+Singular|der|-e|singular|n|grammar|AeB 1|1
+Situation|die|-en|situation|n|abstract|6 6|0
+Skateboard|das|-s|skateboard|n|object|Fk 2 2|0
+Ski fahren|||to ski|v|v|Fk 1 1|0
+so|||so / like this|adv|adv|3 1a|0
+Sommer|der|-|summer|n|season|Start 10b|0
+Sonntag|der|-e|Sunday|n|day|Start 6a|0
+sonst|||otherwise|adv|adv|8 9b|0
+soweit|||so far|adv|adv|7 8|1
+Spanien|das|Sg.|Spain|n|country|3 5|0
+Spanisch|das|Sg.|Spanish (language)|n|lang|4 9a|0
+Spaß|der|-̈e|fun|n|abstract|Einstieg 3|0
+spät|||late|adj|adj|6 10a|0
+Spezi®|das|Sg.|cola-orange mix|n|drink|8 1a|1
+Spickzettel|der|-|cheat sheet|n|school|2 1|0
+Spiel|das|-e|game|n|sport|6 10a|0
+spielen|||to play|v|v|1 8a|0
+Spieler|der|-|player (m.)|n|job|7 11|0
+Spielerin|die|-nen|player (f.)|n|job|7 11|0
+spinnen|||to be crazy|v|v|6 12c|1
+Spitzer|der|-|pencil sharpener|n|school|5 7a|0
+Sport|der|Sg.|sports|n|sport|Einstieg 1|0
+Sporthalle|die|-n|sports hall / gym|n|sport|7 10|0
+Sportmagazin|das|-e|sports magazine|n|media|9 3a|0
+Sporttasche|die|-n|sports bag|n|object|1 5a|0
+Sprache|die|-n|language|n|lang|Fk 1 1|0
+sprechen|||to speak|v|v|Fk 1 1|0
+Stadion|das|Stadien|stadium|n|sport|7 10|0
+Stadt|die|-̈e|city / town|n|country|Projekt 1 2a|0
+Start|der|-s|start|n|time|3 5|0
+Steckbrief|der|-e|profile / fact file|n|school|Einstieg 1|0
+stehen|||to stand|v|v|8 15|0
+Stimme|die|-n|voice|n|music|5 5a|0
+stimmen|||to be true / right|v|v|5 8a|0
+stopp|||stop!|excl|excl|Fk 3 1a|1
+Straße|die|-n|street / road|n|object|7 10|0
+Studio|das|-s|studio|n|media|5 5a|0
+Stunde|die|-n|hour / lesson|n|time|4 2|0
+Subjekt|das|-e|subject (grammar)|n|grammar|AeB 2|1
+Sudoku|das|-s|sudoku|n|media|6 12a|1
+Summe|die|-n|sum / total|n|abstract|8 9a|0
+Sumo-Ringer|der|-|sumo wrestler|n|job|9 3a|1
+super|||super / awesome|adj|adj|1 3b|0
+Suppe|die|-n|soup|n|food|9 5b|0
+Surfbrett|das|-er|surfboard|n|object|1 2a|0
+surfen|||to surf|v|v|2 3a|0
+süß|||sweet / cute|adj|adj|1 3b|0
+Süße|das|Sg.|sweet stuff|n|food|Fk 3 1a|1
+Synchronsprecherin|die|-nen|voice actress|n|job|5 5a|1
+Syntax|die|-en|syntax|n|grammar|AeB 1|1
+Tag|der|-e|day|n|time|Start 6a|0
+Tageszeit|die|-en|time of day|n|time|6 8b|0
+Tante|die|-n|aunt|n|family|7 2a|0
+tanzen|||to dance|v|v|7 10a|0
+Tänzer|der|-|dancer (m.)|n|job|7 6|0
+Tänzerin|die|-nen|dancer (f.)|n|job|7 6|0
+Tanz-Video|das|-s|dance video|n|media|7 10a|0
+Tasche|die|-n|bag|n|object|1 5a|0
+tauchen|||to dive|v|v|2 3a|0
+Team|das|-s|team|n|sport|Fk 3 1a|0
+Tee|der|-s|tea|n|drink|8 1a|0
+telefonieren|||to make a phone call|v|v|3 1a|0
+Tennis|das|Sg.|tennis|n|sport|1 13a|0
+Text|der|-e|text|n|school|7 11|0
+Theater|das|-|theater|n|media|Einstieg 2|0
+Theatergruppe|die|-n|drama club / theater group|n|media|4 7|0
+Theaterspielen|das|Sg.|acting / theater|n|media|4 7|0
+Tisch|der|-e|table|n|object|3 5|0
+Tischtennis|das|Sg.|table tennis|n|sport|3 5|0
+toll|||great / terrific|adj|adj|1 6|0
+Tor|das|-e|goal / gate|n|sport|3 6a|0
+total|||totally|adv|adv|4 3|0
+Trainer|der|-|coach / trainer (m.)|n|job|7 6|0
+Trainerin|die|-nen|coach / trainer (f.)|n|job|7 6|0
+trainieren|||to train / practice|v|v|7 10a|0
+Training|das|-s|training / practice|n|sport|9 7a|0
+Traum|der|-̈e|dream|n|abstract|5 5a|0
+treffen (sich)|||to meet (up)|v|v|7 8|0
+trennbares Verb|das||separable verb|n|grammar|AeB 3|1
+trinken|||to drink|v|v|3 1a|0
+tschüss|||bye|phr|phr|1 8b|0
+T-Shirt|das|-s|T-shirt|n|object|1 5a|0
+Türkei|die|Sg.|Turkey|n|country|7 9|0
+Türkisch|das|Sg.|Turkish (language)|n|lang|4 9a|0
+Turnier|das|-e|tournament|n|sport|7 8|0
+Tüte|die|-n|bag / plastic bag|n|object|8 11|0
+typisch|||typical|adj|adj|Projekt 1 2a|0
+üben|||to practice|v|v|Einstieg 2|0
+Uhr|die|-en|clock / watch / o'clock|n|time|5 5a|0
+Uhrzeit|die|-en|time (on the clock)|n|time|6 8b|0
+um|||at (time) / around|prep|prep|6 7a|0
+unbestimmte Artikel|der|-|indefinite article|n|grammar|AeB 1|1
+und|||and|conj|conj|Start 1a|0
+ungefähr|||approximately / about|adv|adv|9 7a|0
+ungesund|||unhealthy|adj|adj|8 12|0
+Vater|der|-̈|father|n|family|4 8a|0
+Verb|das|-en|verb|n|grammar|AeB 1|1
+verrückt|||crazy|adj|adj|9 3a|0
+Video|das|-s|video|n|media|7 10a|0
+viel|||much / a lot of|adj|adj|Start 3a|0
+viel Glück|||good luck|phr|phr|7 10a|0
+vielen Dank|||thank you very much|phr|phr|Start 3a|0
+vielleicht|||maybe / perhaps|adv|adv|2 11|0
+vier|||four|num|num|Start 11b|0
+vierzehn|||fourteen|num|num|Start 11b|0
+vierzig|||forty|num|num|8 6a|0
+voll|||full|adj|adj|3 6a|0
+Volleyball|der||volleyball|n|sport|1 13a|0
+von (lokal)|||from (location)|prep|prep|3 6a|0
+von ... bis|||from ... to|prep|prep|5 5a|0
+Vormittag|der|-e|late morning|n|time|6 6|0
+Vorname|der|-n|first name|n|school|9 9a|0
+wachsen|||to grow|v|v|Fk 3 1a|0
+wann|||when|adv|adv|6 2a|0
+Ware|die|-n|goods / merchandise|n|object|5 7a|0
+warm|||warm|adj|adj|Fk 3 1a|0
+warten|||to wait|v|v|5 8a|0
+warum|||why|adv|adv|4 8a|0
+was|||what|pron|pron|2 2|0
+Wasser|das|Sg.|water|n|drink|7 1b|0
+weiß|||white|adj|color|Start 13a|0
+Weltraum|der|Sg.|outer space|n|abstract|5 2a|0
+wen|||whom (acc.)|pron|pron|4 5a|0
+wenig|||little / few|adv|adv|8 8|0
+wer|||who|pron|pron|1 3b|0
+werden|||to become|v|v|9 3a|0
+W-Frage|die|-n|wh-question|n|grammar|AeB 1|1
+wie|||how|adv|adv|Start 3a|0
+Wie bitte?|||pardon? / excuse me?|phr|phr|Start 3a|0
+Wie geht es dir?|||how are you?|phr|phr|3 6a|0
+wie lange|||how long|phr|phr|9 7a|0
+wie viel|||how much|phr|phr|2 13|0
+wieder|||again|adv|adv|9 3a|0
+Wiedersehen|das|-|reunion / seeing again|n|abstract|8 9b|0
+willkommen|||welcome|adj|adj|Einstieg 3|0
+Winter|der|-|winter|n|season|Start 10b|0
+wir|||we|pron|pron|2 11|0
+wirklich|||really|adv|adv|4 8a|0
+wissen|||to know (a fact)|v|v|3 4c|0
+wo|||where|adv|adv|3 3c|0
+Woche|die|-n|week|n|time|Start 6a|0
+Wochenende|das|-n|weekend|n|time|Start 6a|0
+woher|||where from|adv|adv|1 8b|0
+wohin|||where to|adv|adv|2 10a|0
+wohnen|||to live (reside)|v|v|3 1a|0
+Wohnort|der|-e|place of residence|n|country|Einstieg 1|0
+Wort|das|-̈er|word|n|school|4 10b|0
+Wortbildung|die|-en|word formation|n|grammar|AeB 3|1
+worüber|||about what|adv|adv|9 1|0
+wunderschön|||gorgeous / wonderful|adj|adj|Start 6a|0
+wünschen|||to wish|v|v|7 10a|0
+Würfel|der|-|die / cube|n|object|8 4a|0
+zehn|||ten|num|num|Start 11b|0
+Zeichentrickserie|die|-n|cartoon series|n|media|5 1b|1
+zeichnen|||to draw|v|v|Einstieg 3|0
+Zeit|die|-en|time|n|time|6 2a|0
+Zeitung|die|-en|newspaper|n|media|2 1|0
+Ziel|das|-e|goal / destination|n|abstract|3 5|0
+Zimmer|das|-|room|n|object|9 7a|0
+Zitrone|die|-n|lemon|n|food|8 4a|0
+zu|||to / at / too|prep|prep|7 8|0
+Zucker|der|Sg.|sugar|n|food|8 4a|0
+zurück|||back|adv|adv|Film 3 2|0
+zusammen|||together|adv|adv|2 11|0
+zwanzig|||twenty|num|num|Start 11b|0
+zwei|||two|num|num|Start 11a|0
+zwölf|||twelve|num|num|Start 11b|0`;
+
+    function mapLesson(ref) {
+      if (ref.startsWith("Start")) return "Start";
+      if (ref.startsWith("Einstieg")) return "Einstieg";
+      if (ref.startsWith("AeB")) return "AeB";
+      if (ref.startsWith("WH 3 L2") || ref.startsWith("3 ") || ref.startsWith("Fk 3") || ref.startsWith("Film 3") || ref.startsWith("Projekt 3")) return "L3";
+      if (ref.startsWith("1 ") || ref.startsWith("Fk 1") || ref.startsWith("Projekt 1")) return "L1";
+      if (ref.startsWith("2 ") || ref.startsWith("Fk 2") || ref.startsWith("Film 2")) return "L2";
+      if (ref.startsWith("4 ")) return "L4";
+      if (ref.startsWith("5 ")) return "L5";
+      if (ref.startsWith("6 ")) return "L6";
+      if (ref.startsWith("7 ")) return "L7";
+      if (ref.startsWith("8 ")) return "L8";
+      if (ref.startsWith("9 ")) return "L9";
+      return "AeB";
+    }
+
+    const POS_LABELS = {
+      n: "Nomen",
+      v: "Verb",
+      adj: "Adjektiv",
+      adv: "Adverb",
+      num: "Zahl",
+      pron: "Pronomen",
+      prep: "Präposition",
+      conj: "Konjunktion",
+      art: "Artikel",
+      phr: "Ausdruck / Wendung",
+      excl: "Ausruf"
+    };
+
+    const VOCAB = RAW_DATA.trim().split("\n").map((line, idx) => {
+      const [word, art, pl, en, pos, cat, ref, italicStr] = line.split("|");
+      const de = (pos === "n" && art) ? `${art} ${word}` : word;
+      return {
+        id: idx,
+        word,
+        art: art || "",
+        pl: pl || "",
+        de,
+        en,
+        pos,
+        cat,
+        ref,
+        lesson: mapLesson(ref),
+        italic: italicStr === "1"
+      };
+    });
+
+    const LESSONS = ["Alle", "Start", "Einstieg", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "AeB"];
+    const LENGTHS = [{ v: 10, l: "10" }, { v: 20, l: "20" }, { v: 30, l: "30" }, { v: 0, l: "Alle" }];
+
+    // Bekannte Synonym-Gruppen für saubere Distraktor-Auswahl
+    const SYNONYM_GROUPS = [
+      ["erdkunde", "geografie"],
+      ["limo", "limonade"],
+      ["hi", "hallo", "hey", "hoi", "gruezi", "servus"],
+      ["super", "toll", "fantastisch"],
+      ["tschüss", "auf wiedersehen", "servus"],
+      ["kennen", "wissen"],
+      ["mathe", "mathematik"],
+      ["o.k.", "okay"],
+      ["schauen", "sehen"],
+      ["arbeiten", "arbeit", "job"],
+      ["bitte", "vielen dank", "danke"]
+    ];
+
+    const state = {
+      selectedLessons: new Set(["Alle"]),
+      includeItalic: true,
+      direction: "de-en", // de-en | en-de | mixed
+      mode: "mc",         // mc | expert
+      roundLen: 10,
+      strictCase: false,
+      colorHint: false,
+
+      queue: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      results: [],
+      answered: false,
+      currentDir: "de-en",
+      currentOptions: [],
+
+      // Experte
+      inputVal: "",
+      shiftOn: false,
+      tipLevel: 0
+    };
+
+    // =========================================================================
+    // 2. HILFSFUNKTIONEN
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function stripParens(s) {
+      return s.replace(/\s*\([^)]*\)/g, "").trim();
+    }
+
+    function norm(s) {
+      return s.toLowerCase().replace(/®/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function getEnParts(enStr) {
+      return enStr.split("/").map(p => norm(stripParens(p))).filter(Boolean);
+    }
+
+    function getDeBase(item) {
+      return norm(stripParens(item.word));
+    }
+
+    function areTooSimilar(a, b) {
+      if (a.id === b.id) return true;
+      const deA = getDeBase(a);
+      const deB = getDeBase(b);
+      if (deA === deB) return true;
+
+      // Prüfe englische Überlappung
+      const enA = getEnParts(a.en);
+      const enB = getEnParts(b.en);
+      for (const x of enA) {
+        for (const y of enB) {
+          if (x && y && x === y) return true;
+        }
+      }
+
+      // Prüfe Synonymgruppen
+      for (const grp of SYNONYM_GROUPS) {
+        const inA = grp.includes(deA);
+        const inB = grp.includes(deB);
+        if (inA && inB) return true;
+      }
+      return false;
+    }
+
+    function getFilteredPool() {
+      const all = state.selectedLessons.has("Alle");
+      return VOCAB.filter(v => {
+        if (!state.includeItalic && v.italic) return false;
+        if (!all && !state.selectedLessons.has(v.lesson)) return false;
+        return true;
+      });
+    }
+
+    function getDistractors(target, activePool) {
+      const chosen = [];
+      const tryAdd = (candidates) => {
+        for (const c of shuffle(candidates)) {
+          if (chosen.length >= 3) break;
+          if (areTooSimilar(target, c)) continue;
+          if (chosen.some(x => areTooSimilar(x, c))) continue;
+          chosen.push(c);
+        }
+      };
+
+      const baseAll = state.includeItalic ? VOCAB : VOCAB.filter(v => !v.italic);
+
+      // 1. Gleiche Kategorie + Wortart im aktiven Pool
+      tryAdd(activePool.filter(v => v.cat === target.cat && v.pos === target.pos));
+      // 2. Gleiche Kategorie + Wortart im Gesamtkatalog
+      if (chosen.length < 3) tryAdd(baseAll.filter(v => v.cat === target.cat && v.pos === target.pos));
+      // 3. Gleiche Wortart im aktiven Pool
+      if (chosen.length < 3) tryAdd(activePool.filter(v => v.pos === target.pos));
+      // 4. Gleiche Wortart im Gesamtkatalog
+      if (chosen.length < 3) tryAdd(baseAll.filter(v => v.pos === target.pos));
+      // 5. Fallback
+      if (chosen.length < 3) tryAdd(baseAll);
+
+      return chosen.slice(0, 3);
+    }
+
+    // Sprachausgabe (Web Speech API)
+    function speakText(text, lang) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/®/g, "").replace(/\s*\([^)]*\)/g, "").trim();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = lang;
+        u.rate = lang === "de-DE" ? 0.9 : 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // Ansichten umschalten
+    function showView(id) {
+      ["view-start", "view-quiz", "view-summary"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 3. STARTBILDSCHIRM
+    // =========================================================================
+    function renderStart() {
+      // Lektions-Chips
+      const lc = document.getElementById("lesson-chips");
+      lc.innerHTML = LESSONS.map(l => {
+        const active = state.selectedLessons.has(l);
+        return `<button type="button" class="chip ${active ? "active" : ""}" data-lesson="${l}">${l}</button>`;
+      }).join("");
+      lc.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const l = btn.dataset.lesson;
+          if (l === "Alle") {
+            state.selectedLessons = new Set(["Alle"]);
+          } else {
+            state.selectedLessons.delete("Alle");
+            if (state.selectedLessons.has(l)) {
+              state.selectedLessons.delete(l);
+            } else {
+              state.selectedLessons.add(l);
+            }
+            if (state.selectedLessons.size === 0) state.selectedLessons.add("Alle");
+          }
+          renderStart();
+        });
+      });
+
+      // Rundenlänge
+      const lenc = document.getElementById("len-chips");
+      lenc.innerHTML = LENGTHS.map(o => {
+        const active = state.roundLen === o.v;
+        return `<button type="button" class="chip teal ${active ? "active" : ""}" data-len="${o.v}">${o.l}</button>`;
+      }).join("");
+      lenc.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.roundLen = Number(btn.dataset.len);
+          renderStart();
+        });
+      });
+
+      // Sprachrichtung
+      document.querySelectorAll("#dir-group .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.dir === state.direction);
+      });
+      // Schwierigkeitsgrad
+      document.querySelectorAll("#mode-group .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+
+      // Live Count
+      const pool = getFilteredPool();
+      document.getElementById("live-count").textContent = pool.length;
+      document.getElementById("btn-start").disabled = pool.length === 0;
+    }
+
+    // =========================================================================
+    // 4. QUIZ-LOGIK
+    // =========================================================================
+    function startRound(customQueue = null) {
+      const pool = customQueue ? customQueue.slice() : shuffle(getFilteredPool());
+      if (pool.length === 0) return;
+      const limit = (!customQueue && state.roundLen > 0) ? Math.min(state.roundLen, pool.length) : pool.length;
+      state.queue = pool.slice(0, limit);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.results = [];
+      showView("view-quiz");
+      renderQuestion();
+    }
+
+    function formatDeHtml(item, showColor) {
+      if (item.pos === "n" && item.art) {
+        if (showColor) {
+          const cls = item.art === "der" ? "art-der" : item.art === "die" ? "art-die" : "art-das";
+          return `<span class="${cls}">${escapeHtml(item.art)}</span> ${escapeHtml(item.word)}`;
+        }
+        return `${escapeHtml(item.art)} ${escapeHtml(item.word)}`;
+      }
+      return escapeHtml(item.word);
+    }
+
+    function renderQuestion() {
+      const item = state.queue[state.index];
+      state.answered = false;
+      state.inputVal = "";
+      state.shiftOn = false;
+      state.tipLevel = 0;
+
+      // Richtung bestimmen
+      if (state.direction === "mixed") {
+        state.currentDir = Math.random() < 0.5 ? "de-en" : "en-de";
+      } else {
+        state.currentDir = state.direction;
+      }
+
+      // Header & Fortschritt
+      document.getElementById("q-mode-label").textContent = state.mode === "mc" ? "Standard (MC)" : "Experte (Tastatur)";
+      document.getElementById("q-progress-text").textContent = `${state.index + 1} / ${state.queue.length}`;
+      document.getElementById("q-progress-fill").style.width = `${Math.round(((state.index + 1) / state.queue.length) * 100)}%`;
+      document.getElementById("q-score").textContent = state.score;
+      document.getElementById("q-streak").textContent = state.streak;
+
+      // Badges
+      const posLabel = POS_LABELS[item.pos] || item.pos;
+      let badgesHtml = `<span class="badge indigo">${escapeHtml(item.lesson)}</span><span class="badge">${escapeHtml(item.ref)}</span><span class="badge teal">${escapeHtml(posLabel)}</span>`;
+      if (item.italic) badgesHtml += `<span class="badge warn">kursiv / Zusatz</span>`;
+      document.getElementById("q-badges").innerHTML = badgesHtml;
+
+      // Prompt
+      const dirLabel = document.getElementById("q-dir-label");
+      const qWord = document.getElementById("q-word");
+      const qHint = document.getElementById("q-pos-hint");
+
+      if (state.currentDir === "de-en") {
+        dirLabel.textContent = "Deutsch → Englisch";
+        qWord.innerHTML = formatDeHtml(item, state.colorHint);
+      } else {
+        dirLabel.textContent = "Englisch → Deutsch";
+        qWord.textContent = item.en;
+      }
+
+      // Wortart-Hinweis im Expertenmodus
+      if (state.mode === "expert" && state.currentDir === "en-de") {
+        qHint.classList.remove("hidden");
+        if (item.pos === "n") qHint.textContent = "Nomen — bitte mit Artikel eingeben!";
+        else if (item.pos === "v") qHint.textContent = "Verb — bitte in der Grundform (Infinitiv) eingeben!";
+        else qHint.textContent = `Wortart: ${posLabel}`;
+      } else if (state.mode === "expert") {
+        qHint.classList.remove("hidden");
+        qHint.textContent = "Antwort auf Englisch eintippen";
+      } else {
+        qHint.classList.add("hidden");
+      }
+
+      // Feedback & Tipp ausblenden
+      document.getElementById("feedback").classList.add("hidden");
+      document.getElementById("tip-box").classList.add("hidden");
+      document.getElementById("btn-tip").classList.toggle("hidden", state.mode !== "expert");
+
+      if (state.mode === "mc") {
+        document.getElementById("mc-area").classList.remove("hidden");
+        document.getElementById("expert-area").classList.add("hidden");
+        document.getElementById("kbd-hint").textContent = "Tastatur: 1–4 für Antwort · Enter oder Leertaste für Weiter";
+        renderMcOptions(item);
+      } else {
+        document.getElementById("mc-area").classList.add("hidden");
+        document.getElementById("expert-area").classList.remove("hidden");
+        document.getElementById("kbd-hint").textContent = "PC-Tastatur oder Button-Tastatur nutzen · Enter zum Prüfen / Weiter";
+        const showArtQuick = state.currentDir === "en-de" && item.pos === "n";
+        document.getElementById("art-quick").classList.toggle("hidden", !showArtQuick);
+        updateExpertDisplay("active");
+        renderKeyboard();
+      }
+    }
+
+    function renderMcOptions(item) {
+      const activePool = getFilteredPool();
+      const distractors = getDistractors(item, activePool);
+      state.currentOptions = shuffle([item, ...distractors]);
+      const mcArea = document.getElementById("mc-area");
+      mcArea.innerHTML = state.currentOptions.map((opt, i) => {
+        const label = state.currentDir === "de-en" ? escapeHtml(opt.en) : formatDeHtml(opt, false);
+        return `
+          <button type="button" class="mc-btn" data-idx="${i}">
+            <span class="mc-key">${i + 1}</span>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join("");
+      mcArea.querySelectorAll(".mc-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleMcAnswer(Number(btn.dataset.idx)));
+      });
+    }
+
+    function handleMcAnswer(idx) {
+      if (state.answered) return;
+      state.answered = true;
+      const item = state.queue[state.index];
+      const chosen = state.currentOptions[idx];
+      const isOk = chosen.id === item.id;
+
+      document.querySelectorAll(".mc-btn").forEach((btn, i) => {
+        btn.disabled = true;
+        if (state.currentOptions[i].id === item.id) btn.classList.add("correct");
+        else if (i === idx && !isOk) btn.classList.add("wrong");
+      });
+
+      recordAndShowFeedback(item, isOk ? "ok" : "wrong", isOk ? "Richtig!" : "Nicht ganz richtig", "");
+    }
+
+    // =========================================================================
+    // 5. EXPERTENMODUS: TASTATUR & SMARTE KORREKTUR
+    // =========================================================================
+    function updateExpertDisplay(statusClass) {
+      const box = document.getElementById("expert-display");
+      box.className = "expert-input-box " + statusClass;
+      document.getElementById("expert-text").textContent = state.inputVal;
+      document.getElementById("expert-cursor").style.display = state.answered ? "none" : "inline-block";
+    }
+
+    function renderKeyboard() {
+      const kb = document.getElementById("keyboard");
+      const isDe = state.currentDir === "en-de";
+      const rows = isDe
+        ? [
+            ["q","w","e","r","t","z","u","i","o","p","ü"],
+            ["a","s","d","f","g","h","j","k","l","ö","ä"],
+            ["SHIFT","y","x","c","v","b","n","m","ß","BACK"],
+            ["-","/",".","SPACE","CLEAR","SUBMIT"]
+          ]
+        : [
+            ["q","w","e","r","t","y","u","i","o","p"],
+            ["a","s","d","f","g","h","j","k","l","'"],
+            ["SHIFT","z","x","c","v","b","n","m","BACK"],
+            ["-","/",".","?","!","SPACE","SUBMIT"]
+          ];
+
+      kb.innerHTML = rows.map(r => `<div class="kb-row">${
+        r.map(k => {
+          if (k === "SHIFT") return `<button type="button" class="kb-key special ${state.shiftOn ? "shift-on" : ""}" data-k="SHIFT">⇧</button>`;
+          if (k === "BACK") return `<button type="button" class="kb-key special" data-k="BACK">⌫</button>`;
+          if (k === "CLEAR") return `<button type="button" class="kb-key special" data-k="CLEAR" title="Alles löschen">✕</button>`;
+          if (k === "SPACE") return `<button type="button" class="kb-key space" data-k=" ">Leerzeichen</button>`;
+          if (k === "SUBMIT") return `<button type="button" class="kb-key submit" data-k="SUBMIT">Prüfen</button>`;
+          const disp = state.shiftOn && k.length === 1 ? k.toUpperCase() : k;
+          return `<button type="button" class="kb-key" data-k="${escapeHtml(disp)}">${escapeHtml(disp)}</button>`;
+        }).join("")
+      }</div>`).join("");
+
+      kb.querySelectorAll(".kb-key").forEach(btn => {
+        btn.addEventListener("click", () => handleKeyPress(btn.dataset.k));
+      });
+    }
+
+    function handleKeyPress(k) {
+      if (state.answered) return;
+      if (k === "SHIFT") {
+        state.shiftOn = !state.shiftOn;
+        renderKeyboard();
+        return;
+      }
+      if (k === "BACK") {
+        state.inputVal = state.inputVal.slice(0, -1);
+      } else if (k === "CLEAR") {
+        state.inputVal = "";
+      } else if (k === "SUBMIT") {
+        checkExpertAnswer();
+        return;
+      } else {
+        state.inputVal += k;
+        if (state.shiftOn && /[a-zäöüß]/i.test(k)) {
+          state.shiftOn = false;
+          renderKeyboard();
+        }
+      }
+      updateExpertDisplay("active");
+    }
+
+    function getAcceptedGerman(item) {
+      const alts = new Set();
+      const add = s => { if (s && s.trim()) alts.add(s.replace(/®/g, "").trim()); };
+
+      add(item.de);
+      if (item.pos === "n") {
+        if (item.word === "Jugendliche") {
+          add("der Jugendliche");
+          add("die Jugendliche");
+          add("der/die Jugendliche");
+        } else if (item.word === "Bio(logie)") {
+          add("die Bio");
+          add("die Biologie");
+        } else if (item.word === "Kunst(erziehung)") {
+          add("die Kunst");
+          add("die Kunsterziehung");
+        }
+      } else {
+        const w = item.word;
+        add(w);
+        if (w === "treffen (sich)") { add("treffen"); add("sich treffen"); }
+        if (w === "gehen (das geht)") { add("gehen"); add("das geht"); }
+        if (w === "o.k.") { add("okay"); }
+        if (w === "okay") { add("o.k."); }
+        const stripped = stripParens(w);
+        if (stripped) add(stripped);
+      }
+      return Array.from(alts);
+    }
+
+    function getAcceptedEnglish(item) {
+      const alts = new Set();
+      const add = s => { if (s && s.trim()) alts.add(s.replace(/\s+/g, " ").trim()); };
+      add(item.en);
+      add(stripParens(item.en));
+      item.en.split("/").forEach(p => {
+        add(p);
+        add(stripParens(p));
+      });
+      return Array.from(alts);
+    }
+
+    function checkExpertAnswer() {
+      if (state.answered) return;
+      const raw = state.inputVal.replace(/\s+/g, " ").trim();
+      if (!raw) return;
+
+      const item = state.queue[state.index];
+      const isDe = state.currentDir === "en-de";
+      const accepted = isDe ? getAcceptedGerman(item) : getAcceptedEnglish(item);
+      const exactMatch = accepted.some(a => a === raw);
+      const ciMatch = accepted.some(a => norm(a) === norm(raw));
+
+      let status = "wrong";
+      let title = "Nicht ganz richtig";
+      let detail = `Richtige Antwort: ${isDe ? item.de : item.en}`;
+
+      if (exactMatch) {
+        status = "ok";
+        title = "Richtig!";
+        detail = "Perfekt geschrieben!";
+      } else if (ciMatch) {
+        if (state.strictCase) {
+          status = "partial";
+          title = "Fast richtig (Groß-/Kleinschreibung)";
+          detail = `Richtig wäre: ${isDe ? item.de : item.en}`;
+        } else {
+          status = "ok";
+          title = "Richtig!";
+          detail = isDe && item.pos === "n"
+            ? "Tipp: Nomen schreibt man im Deutschen groß."
+            : "Tipp: Achte auf die Groß-/Kleinschreibung.";
+        }
+      } else if (isDe && item.pos === "n") {
+        // Prüfe ob Nomen ohne/mit falschem Artikel richtig ist
+        const parts = raw.split(" ");
+        let nounPart = raw;
+        if (parts.length >= 2 && ["der", "die", "das", "ein", "eine", "der/die"].includes(norm(parts[0]))) {
+          nounPart = parts.slice(1).join(" ");
+        }
+        const validNouns = accepted.map(a => a.replace(/^(der\/die|der|die|das)\s+/i, ""));
+        if (validNouns.some(n => norm(n) === norm(nounPart))) {
+          status = "partial";
+          title = "Fast richtig!";
+          detail = `Das Wort stimmt, aber der Artikel fehlt oder ist falsch (richtig: ${item.de}).`;
+        }
+      }
+
+      state.answered = true;
+      updateExpertDisplay(status);
+      document.getElementById("art-quick").classList.add("hidden");
+      recordAndShowFeedback(item, status, title, detail);
+    }
+
+    function showTip() {
+      const item = state.queue[state.index];
+      const target = state.currentDir === "en-de" ? item.de : stripParens(item.en.split("/")[0]).trim();
+      const box = document.getElementById("tip-box");
+      state.tipLevel = Math.min(state.tipLevel + 1, 2);
+      if (state.tipLevel === 1) {
+        if (state.currentDir === "en-de" && item.pos === "n") {
+          box.textContent = `Tipp 1: Artikel ist „${item.art}“, das Nomen beginnt mit „${item.word[0]}“ (${item.word.length} Buchstaben).`;
+        } else {
+          box.textContent = `Tipp 1: Beginnt mit „${target[0]}“ (${target.length} Zeichen).`;
+        }
+      } else {
+        const half = target.slice(0, Math.max(2, Math.ceil(target.length / 2)));
+        box.textContent = `Tipp 2: ${half}…`;
+      }
+      box.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 6. FEEDBACK & AUSWERTUNG
+    // =========================================================================
+    function recordAndShowFeedback(item, status, title, detail) {
+      const isOk = status === "ok";
+      if (isOk) {
+        state.score++;
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      document.getElementById("q-score").textContent = state.score;
+      document.getElementById("q-streak").textContent = state.streak;
+
+      state.results.push({ item, status, dir: state.currentDir });
+
+      const fb = document.getElementById("feedback");
+      fb.className = `feedback fade-up ${status}`;
+      fb.classList.remove("hidden");
+      document.getElementById("fb-title").textContent = (status === "ok" ? "✅ " : status === "partial" ? "⚠️ " : "❌ ") + title;
+      document.getElementById("fb-detail").textContent = detail;
+
+      const artPill = (item.pos === "n" && item.art)
+        ? `<span class="art-pill ${item.art === "der" ? "der" : item.art === "die" ? "die" : "das"}">${escapeHtml(item.art)}</span> `
+        : "";
+      const plTxt = item.pl ? `, ${escapeHtml(item.pl)}` : "";
+      const itTxt = item.italic ? " · <em>kursiv / Zusatz</em>" : "";
+      document.getElementById("fb-wordinfo").innerHTML = `
+        <span>${artPill}<strong>${escapeHtml(item.word)}</strong>${plTxt} &nbsp;↔&nbsp; ${escapeHtml(item.en)}</span>
+        <span style="color:var(--text-muted); font-size:0.8rem;">${escapeHtml(item.ref)}${itTxt}</span>
+      `;
+
+      document.getElementById("btn-next").textContent =
+        state.index === state.queue.length - 1 ? "Auswertung →" : "Weiter →";
+    }
+
+    function nextQuestion() {
+      if (state.index < state.queue.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        renderSummary();
+      }
+    }
+
+    function renderSummary() {
+      const total = state.results.length;
+      const pct = total ? Math.round((state.score / total) * 100) : 0;
+      document.getElementById("sum-emoji").textContent = pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : "💪";
+      document.getElementById("sum-title").textContent = pct >= 90 ? "Fantastisch!" : pct >= 70 ? "Super gemacht!" : "Weiter so – du schaffst das!";
+      document.getElementById("sum-sub").textContent = `${state.mode === "mc" ? "Standard (Multiple Choice)" : "Experte (Button-Tastatur)"} · ${total} Wörter`;
+      document.getElementById("sum-score").textContent = `${state.score}/${total}`;
+      document.getElementById("sum-pct").textContent = `${pct}%`;
+      document.getElementById("sum-streak").textContent = state.bestStreak;
+
+      const wrongItems = state.results.filter(r => r.status !== "ok");
+      document.getElementById("btn-retry-wrong").classList.toggle("hidden", wrongItems.length === 0);
+
+      document.getElementById("sum-list").innerHTML = state.results.map(r => `
+        <div class="err-row">
+          <div>
+            <div style="font-weight:800;">${formatDeHtml(r.item, true)} <span style="color:var(--text-muted); font-weight:600;">↔ ${escapeHtml(r.item.en)}</span></div>
+            <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">${escapeHtml(r.item.ref)}${r.item.pl ? " · Pl.: " + escapeHtml(r.item.pl) : ""}</div>
+          </div>
+          <div style="font-size:1.15rem;">${r.status === "ok" ? "✅" : r.status === "partial" ? "⚠️" : "❌"}</div>
+        </div>
+      `).join("");
+
+      showView("view-summary");
+    }
+
+    // =========================================================================
+    // 7. WORTLISTE MODAL
+    // =========================================================================
+    function initWlFilters() {
+      const selL = document.getElementById("wl-lesson");
+      LESSONS.slice(1).forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l; opt.textContent = l;
+        selL.appendChild(opt);
+      });
+      const selP = document.getElementById("wl-pos");
+      Object.entries(POS_LABELS).forEach(([k, v]) => {
+        const opt = document.createElement("option");
+        opt.value = k; opt.textContent = v;
+        selP.appendChild(opt);
+      });
+    }
+
+    function renderWordlist() {
+      const q = norm(document.getElementById("wl-search").value);
+      const l = document.getElementById("wl-lesson").value;
+      const p = document.getElementById("wl-pos").value;
+      const it = document.getElementById("wl-italic").value;
+
+      const rows = VOCAB.filter(v => {
+        if (l !== "all" && v.lesson !== l) return false;
+        if (p !== "all" && v.pos !== p) return false;
+        if (it === "0" && v.italic) return false;
+        if (it === "1" && !v.italic) return false;
+        if (!q) return true;
+        return norm(v.de).includes(q) || norm(v.en).includes(q) || norm(v.ref).includes(q);
+      });
+
+      document.getElementById("wl-count").textContent = `${rows.length} von ${VOCAB.length} Einträgen`;
+      document.getElementById("wl-tbody").innerHTML = rows.map(v => `
+        <tr>
+          <td>${formatDeHtml(v, true)}${v.pl ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(v.pl)}</div>` : ""}</td>
+          <td>${escapeHtml(v.en)}</td>
+          <td><span class="badge">${escapeHtml(POS_LABELS[v.pos] || v.pos)}</span></td>
+          <td style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(v.ref)}${v.italic ? " *" : ""}</td>
+          <td><button type="button" class="btn-pill wl-speak" data-de="${escapeHtml(v.de)}" style="min-height:32px; padding:0.2rem 0.5rem;">🔊</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".wl-speak").forEach(btn => {
+        btn.addEventListener("click", () => speakText(btn.dataset.de, "de-DE"));
+      });
+    }
+
+    // =========================================================================
+    // 8. EVENTS & TASTATUR-SHORTCUTS
+    // =========================================================================
+    document.getElementById("btn-lec-all").addEventListener("click", () => {
+      state.selectedLessons = new Set(["Alle"]);
+      renderStart();
+    });
+    document.getElementById("chk-italic").addEventListener("change", e => {
+      state.includeItalic = e.target.checked;
+      renderStart();
+    });
+    document.getElementById("chk-strict-case").addEventListener("change", e => {
+      state.strictCase = e.target.checked;
+    });
+    document.getElementById("chk-color-hint").addEventListener("change", e => {
+      state.colorHint = e.target.checked;
+    });
+
+    document.querySelectorAll("#dir-group .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.direction = btn.dataset.dir;
+        renderStart();
+      });
+    });
+    document.querySelectorAll("#mode-group .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        renderStart();
+      });
+    });
+
+    document.getElementById("btn-start").addEventListener("click", () => startRound());
+    document.getElementById("btn-home").addEventListener("click", () => { renderStart(); showView("view-start"); });
+    document.getElementById("btn-quit").addEventListener("click", () => { renderStart(); showView("view-start"); });
+    document.getElementById("btn-to-start").addEventListener("click", () => { renderStart(); showView("view-start"); });
+    document.getElementById("btn-new-round").addEventListener("click", () => startRound());
+    document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+      const errs = state.results.filter(r => r.status !== "ok").map(r => r.item);
+      if (errs.length) startRound(shuffle(errs));
+    });
+    document.getElementById("btn-next").addEventListener("click", nextQuestion);
+    document.getElementById("btn-tip").addEventListener("click", showTip);
+
+    document.getElementById("btn-speak-q").addEventListener("click", () => {
+      const item = state.queue[state.index];
+      if (state.currentDir === "de-en") speakText(item.de, "de-DE");
+      else speakText(item.en, "en-GB");
+    });
+    document.getElementById("btn-speak-ans").addEventListener("click", () => {
+      const item = state.queue[state.index];
+      if (state.currentDir === "de-en") speakText(item.en, "en-GB");
+      else speakText(item.de, "de-DE");
+    });
+
+    // Artikel-Schnellbuttons im Expertenmodus
+    document.querySelectorAll("#art-quick .art-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.answered) return;
+        const art = btn.dataset.art;
+        const stripped = state.inputVal.replace(/^(der\/die|der|die|das)\s+/i, "");
+        state.inputVal = art + " " + stripped;
+        updateExpertDisplay("active");
+      });
+    });
+
+    // Modal Wortliste
+    document.getElementById("btn-open-wl").addEventListener("click", () => {
+      document.getElementById("modal-wl").classList.remove("hidden");
+      renderWordlist();
+    });
+    document.getElementById("btn-close-wl").addEventListener("click", () => {
+      document.getElementById("modal-wl").classList.add("hidden");
+    });
+    document.getElementById("modal-wl").addEventListener("click", e => {
+      if (e.target.id === "modal-wl") document.getElementById("modal-wl").classList.add("hidden");
+    });
+    ["wl-search", "wl-lesson", "wl-pos", "wl-italic"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderWordlist);
+      document.getElementById(id).addEventListener("change", renderWordlist);
+    });
+
+    // Physische Tastatur
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("modal-wl").classList.contains("hidden")) {
+        if (e.key === "Escape") document.getElementById("modal-wl").classList.add("hidden");
+        return;
+      }
+      if (document.getElementById("view-quiz").classList.contains("hidden")) return;
+
+      if (state.answered) {
+        if (e.key === "Enter" || (e.key === " " && state.mode === "mc")) {
+          e.preventDefault();
+          nextQuestion();
+        }
+        return;
+      }
+
+      if (state.mode === "mc") {
+        if (["1","2","3","4"].includes(e.key)) {
+          const btn = document.querySelector(`.mc-btn[data-idx="${Number(e.key) - 1}"]`);
+          if (btn) btn.click();
+        }
+      } else {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkExpertAnswer();
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          handleKeyPress("BACK");
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          state.inputVal += e.key;
+          updateExpertDisplay("active");
+        }
+      }
+    });
+
+    // Start
+    initWlFilters();
+    renderStart();
+  </script>
+</body>
+</html>
